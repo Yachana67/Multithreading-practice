@@ -6,7 +6,6 @@ public class MaximumArraySum {
 
 		int[] nums = { 4, 3, 6, 3, 2 };
 
-		int[] result = new int[4];
 
 		// printing all the subarray of the give array using brute force approach
 		for (int st = 0; st < nums.length; st++) {
@@ -32,7 +31,18 @@ public class MaximumArraySum {
 		}
 		System.out.println("max sum is " + maxSum);
 
-		// Kadanes algorithm
-		
+		// Kadanes algorithm //Optimized way for finding maximum sum of subarray
+		int currSum = 0;
+		int maxxSum = 0;
+
+		for (int i = 0; i < nums.length; i++) {
+			currSum += nums[i];
+			maxxSum = Math.max(maxxSum, currSum);
+
+			if (currSum < 0) {
+				currSum = 0;
+			}
+		}
+		System.out.println("maxxsum is " + maxxSum);
 	}
 }

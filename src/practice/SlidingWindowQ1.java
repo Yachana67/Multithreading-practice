@@ -1,24 +1,55 @@
 package practice;
 
-//First negative number in every window of size K
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Queue;
+
+//Find first negative number in every window of size K
 public class SlidingWindowQ1 {
 	public static void main(String[] args) {
 
-		int[] nums = { -4, 5, 6, -7, 0 };
+		 int[] arr = {12, -1, -7, 8, -15, 30, 16, 28};
+	        int k = 3;
 
-		int k = 3;
+	        Queue<Integer> q = new LinkedList<>(); // store indices
+	        int n = arr.length;
 
-		int[] result = new int[k];
+	        // first window
+	        for (int i = 0; i < k; i++) {
+	            if (arr[i] < 0) {
+	                q.add(i);
+	            }
+	        }
 
-		for (int i = 0; i < nums.length; i++) {
-			for (int j = 0; j < k; j++) {
-				if (nums[i] < 0) {
-					result[i] = nums[i];
-					break;
-				}
+	        // process rest of array
+	        for (int i = k; i < n; i++) {
 
-			}
-		}
+	            // print answer for previous window
+	            if (!q.isEmpty()) {
+	                System.out.print(arr[q.peek()] + " ");
+	            } else {
+	                System.out.print("0 ");
+	            }
 
+	            // remove out of window elements
+	            while (!q.isEmpty() && q.peek() <= i - k) {
+	                q.poll();
+	            }
+
+	            // add current element if negative
+	            if (arr[i] < 0) {
+	                q.add(i);
+	            }
+	        }
+
+	        // print last window
+	        if (!q.isEmpty()) {
+	            System.out.print(arr[q.peek()] + " ");
+	        } else {
+	            System.out.print("0 ");
+	        }
+		
+		
 	}
 }
